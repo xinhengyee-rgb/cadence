@@ -160,13 +160,13 @@
   /* credits */
   #credits { background: var(--base-2); color: var(--indigo-text); }
   #credits .eyebrow, #credits dt { color: var(--indigo-grey); }
-  #credits .sec-head p { color: #b9b6c6; }
+  #credits .sec-head > p { color: #b9b6c6; }
   dl.credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid #342d52; padding-top: 28px; }
   dl.credits dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
   dl.credits dd { font-size: 17px; font-weight: 700; }
   dl.credits dd small { display: block; font-weight: 400; font-size: 14px; color: #b9b6c6; }
   dl.credits a { text-decoration: none; border-bottom: 1px solid #5a5280; }
-  footer { background: var(--base-2); color: var(--indigo-grey); font-size: 13px; padding: 0 0 36px; }
+  #credits .wrap { display: grid; grid-template-columns: 1fr 1.5fr; column-gap: 48px; } #credits .sec-head { display: contents; } #credits .sec-head > div { grid-column: 1; grid-row: 1 / span 2; } #credits .sec-head > p { grid-column: 2; grid-row: 1; padding-top: 38px; } #credits dl.credits { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; gap: 0; border-top: 0; padding-top: 0; margin-top: 8px; } #credits dl.credits > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid #342d52; } #credits dl.credits dt { margin: 0; } @media (max-width: 860px) { #credits .wrap { grid-template-columns: 1fr; } #credits .sec-head > div, #credits .sec-head > p, #credits dl.credits { grid-column: 1; grid-row: auto; } #credits .sec-head > p { padding-top: 0; margin-top: 16px; } #credits dl.credits { margin-top: 28px; } } footer { background: var(--base-2); color: var(--indigo-grey); font-size: 13px; padding: 0 0 36px; }
   footer .wrap { border-top: 1px solid #342d52; padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   /* sticker pop-up */
@@ -510,7 +510,7 @@ function teardown() {
 }
 sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
 $("pClose").onclick = closeSheet;
-$("pMore").onclick = () => { closeSheet(); $("listen").scrollIntoView(); };
+$("pMore").onclick = () => { closeSheet(); window.scrollTo(0, 0); };
 
 /* ---------- start ---------- */
 const params = new URLSearchParams(location.search);
