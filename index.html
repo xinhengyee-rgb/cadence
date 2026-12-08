@@ -9,7 +9,7 @@
 <meta property="og:title" content="CADENCE: let the scent resolve">
 <meta property="og:description" content="Six fragrances, six songs. A multisensory perfume brand with music and collectible packaging.">
 <meta property="og:image" content="images/cover-01.webp">
-<link rel="icon" href="images/cadence-mark.png">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin> <link rel="icon" href="images/cadence-mark.png">
 <style>
   /* ---------- CADENCE brand tokens (from the brand guideline) ---------- */
   :root {
@@ -35,7 +35,7 @@
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
   h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
   .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .hairline { border: 0; border-top: 1px solid var(--stroke); }
+  .hairline { border: 0; border-top: 1px solid var(--stroke); } .lede, section p:not(.eyebrow):not(.p-series):not(.p-count):not(.p-meta):not(.p-desc):not(.status):not(.open-line) { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
 
   /* ---------- header ---------- */
   header { padding: 26px 0; }
@@ -166,12 +166,12 @@
   dl.credits dd { font-size: 17px; font-weight: 700; }
   dl.credits dd small { display: block; font-weight: 400; font-size: 14px; color: #b9b6c6; }
   dl.credits a { text-decoration: none; border-bottom: 1px solid #5a5280; }
-  #credits .wrap { display: grid; grid-template-columns: 1fr 1.5fr; column-gap: 48px; } #credits .sec-head { display: contents; } #credits .sec-head > div { grid-column: 1; grid-row: 1 / span 2; } #credits .sec-head > p { grid-column: 2; grid-row: 1; padding-top: 38px; } #credits dl.credits { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; gap: 0; border-top: 0; padding-top: 0; margin-top: 8px; } #credits dl.credits > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: baseline; padding: 18px 0; border-top: 1px solid #342d52; } #credits dl.credits dt { margin: 0; } @media (max-width: 860px) { #credits .wrap { grid-template-columns: 1fr; } #credits .sec-head > div, #credits .sec-head > p, #credits dl.credits { grid-column: 1; grid-row: auto; } #credits .sec-head > p { padding-top: 0; margin-top: 16px; } #credits dl.credits { margin-top: 28px; } } footer { background: var(--base-2); color: var(--indigo-grey); font-size: 13px; padding: 0 0 36px; }
+  #credits .sec-head { display: block; margin-bottom: 40px; } #credits .sec-head > p { margin-top: 22px; max-width: 560px; text-align: left; hyphens: manual; } #credits dl.credits { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 28px 80px; border-top: 1px solid #342d52; padding-top: 28px; margin: 0; } #credits dl.credits > div { padding: 0; border: 0; } #credits dl.credits dt { margin: 0 0 6px; } @media (max-width: 700px) { #credits dl.credits { grid-template-columns: 1fr; gap: 22px; } } footer { background: var(--base-2); color: var(--indigo-grey); font-size: 13px; padding: 0 0 36px; }
   footer .wrap { border-top: 1px solid #342d52; padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   /* sticker pop-up */
   dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: min(460px, 100vw); margin: auto; overflow: visible; }
-  dialog::backdrop { background: rgba(21,16,40,.6); backdrop-filter: blur(6px); }
+  dialog::backdrop { background: rgba(21,16,40,.72); } body:has(dialog[open]) .stack img { animation-play-state: paused; }
   dialog[open] { animation: rise .35s ease; }
   @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
   .player.in-dialog { grid-template-columns: 1fr; gap: 18px; padding: 56px 28px 28px; max-height: 94vh; overflow: auto; text-align: center; }
@@ -410,7 +410,7 @@ const picker = $("picker");
 function choose(slug, autoplay) {
   const s = bySlug[slug]; if (!s) return;
   if (howl) { howl.unload(); howl = null; cancelAnimationFrame(raf); }
-  song = s; duration = s.dur;
+  song = s; duration = s.dur; needsFresh = false;
   player.dataset.series = s.series;
   player.style.setProperty("--accent", s.accent);
   $("pSeries").textContent = `Series 0${s.series} · ${SERIES[s.series].name} ${SERIES[s.series].zh}`;
@@ -428,7 +428,7 @@ function choose(slug, autoplay) {
   howl = new Howl({
     src: [`audio/${s.slug}.mp3`], html5: true, preload: true,
     onload:  () => { duration = howl.duration() || s.dur; $("pDur").textContent = fmt(duration); },
-    onplay:  () => { setPlaying(true); status(""); loop(); },
+    onplay:  () => { status(""); },
     onpause: () => setPlaying(false),
     onstop:  () => setPlaying(false),
     onend:   () => { setPlaying(false); progress(0); },
@@ -438,7 +438,7 @@ function choose(slug, autoplay) {
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: `${s.en} ${s.zh}`, artist: "CADENCE", album: SERIES[s.series].name, artwork: [{ src: s.cover, sizes: "860x860", type: "image/webp" }] });
   }
-  if (autoplay) howl.play();
+  const node = howl._sounds[0] && howl._sounds[0]._node; if (node) { node.addEventListener("playing", () => { needsFresh = false; setPlaying(true); status(""); cancelAnimationFrame(raf); loop(); }); node.addEventListener("pause", () => setPlaying(false)); node.addEventListener("waiting", () => setPlaying(false)); } if (autoplay) howl.play();
 }
 
 function status(t) { $("pStatus").textContent = t; }
@@ -457,7 +457,7 @@ function loop() {
 }
 
 /* ---------- controls ---------- */
-const toggle = () => { if (!howl) return; howl.playing() ? howl.pause() : howl.play(); };
+let needsFresh = false; const toggle = () => { if (!howl) return; if (needsFresh) { needsFresh = false; choose(song.slug, true); return; } howl.playing() ? howl.pause() : howl.play(); };
 $("pPlay").onclick = toggle;
 function step(d) {
   const mates = SONGS.filter(s => s.series === song.series);
@@ -516,7 +516,7 @@ $("pMore").onclick = () => { closeSheet(); window.scrollTo(0, 0); };
 const params = new URLSearchParams(location.search);
 const wanted = (params.get("song") || (location.hash.match(/^#song=(.+)$/) || [])[1] || "").toLowerCase();
 choose("zest-prelude", false);
-function autoplayFromSticker() { const h = howl; const ring = $("pPlay").animate([{ boxShadow: "0 0 0 0 rgba(127,127,127,.55)" }, { boxShadow: "0 0 0 16px rgba(127,127,127,0)" }], { duration: 1500, iterations: Infinity }); ring.pause(); h.once("playerror", () => { ring.play(); status("Tap anywhere to play."); const go = e => { document.removeEventListener("pointerdown", go, true); ring.cancel(); if (!e.target.closest("button") && sheet.open && howl === h && !h.playing()) h.play(); }; document.addEventListener("pointerdown", go, true); }); h.once("play", () => ring.cancel()); h.play(); } if (bySlug[wanted]) { choose(wanted, false); openSheet(); autoplayFromSticker(); }
+function autoplayFromSticker() { const h = howl; status("Loading…"); const ring = $("pPlay").animate([{ boxShadow: "0 0 0 0 rgba(127,127,127,.55)" }, { boxShadow: "0 0 0 16px rgba(127,127,127,0)" }], { duration: 1500, iterations: Infinity }); ring.pause(); let armed = false; const arm = () => { if (armed || howl !== h || !sheet.open || player.classList.contains("playing")) return; armed = true; needsFresh = true; ring.play(); status("Tap anywhere to play."); const go = e => { document.removeEventListener("click", go, true); ring.cancel(); if (!e.target.closest("button") && sheet.open && needsFresh) { needsFresh = false; choose(song.slug, true); } }; document.addEventListener("click", go, true); }; h.once("playerror", arm); setTimeout(arm, 1500); h.once("play", () => ring.cancel()); h.play(); } if (bySlug[wanted]) { choose(wanted, false); openSheet(); autoplayFromSticker(); }
 </script>
 </body>
 </html>
