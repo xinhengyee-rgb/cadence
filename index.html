@@ -433,7 +433,7 @@ function choose(slug, autoplay) {
     onstop:  () => setPlaying(false),
     onend:   () => { setPlaying(false); progress(0); },
     onloaderror: (_, e) => { console.error("Could not load audio/" + s.slug + ".mp3", e); status("This song is not available yet."); },
-    onplayerror: (_, e) => { console.error(e); status("Tap play to start the song."); }
+    onplayerror: (_, e) => { console.error(e); status("Tap anywhere to play."); }
   });
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: `${s.en} ${s.zh}`, artist: "CADENCE", album: SERIES[s.series].name, artwork: [{ src: s.cover, sizes: "860x860", type: "image/webp" }] });
@@ -516,7 +516,7 @@ $("pMore").onclick = () => { closeSheet(); $("listen").scrollIntoView(); };
 const params = new URLSearchParams(location.search);
 const wanted = (params.get("song") || (location.hash.match(/^#song=(.+)$/) || [])[1] || "").toLowerCase();
 choose("zest-prelude", false);
-if (bySlug[wanted]) { choose(wanted, false); openSheet(); status("Tap play to listen."); }
+function autoplayFromSticker() { const h = howl; const ring = $("pPlay").animate([{ boxShadow: "0 0 0 0 rgba(127,127,127,.55)" }, { boxShadow: "0 0 0 16px rgba(127,127,127,0)" }], { duration: 1500, iterations: Infinity }); ring.pause(); h.once("playerror", () => { ring.play(); status("Tap anywhere to play."); const go = e => { document.removeEventListener("pointerdown", go, true); ring.cancel(); if (!e.target.closest("button") && sheet.open && howl === h && !h.playing()) h.play(); }; document.addEventListener("pointerdown", go, true); }); h.once("play", () => ring.cancel()); h.play(); } if (bySlug[wanted]) { choose(wanted, false); openSheet(); autoplayFromSticker(); }
 </script>
 </body>
 </html>
