@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADENCE: let the scent resolve</title>
+<meta name="description" content="CADENCE is a multisensory perfume brand with music and collectible packaging. Listen to the six songs, one for every fragrance. A Graphic Design Final Year Project.">
+<meta name="theme-color" content="#F0F0ED">
+<meta property="og:title" content="CADENCE: let the scent resolve">
+<meta property="og:description" content="Six fragrances, six songs. A multisensory perfume brand with music and collectible packaging.">
+<meta property="og:image" content="images/cover-01.webp">
+<link rel="icon" href="images/cadence-mark.png">
+<style>
+  /* ---------- CADENCE brand tokens (from the brand guideline) ---------- */
+  :root {
+    --base-1: #F0F0ED;        /* Series 01 base: off-white */
+    --base-2: #151028;        /* Series 02 base: deep indigo */
+    --stroke: #C0BFBF;        /* hairline strokes */
+    --ink: #2A2A28;
+    --muted: #6B6B68;
+    --indigo-text: #D2D2D1;
+    --indigo-grey: #9A97AB;
+    --font: "Century Gothic", CenturyGothic, "Questrial", "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+    --font-zh: "KaiTi", "楷体", "Kaiti SC", "STKaiti", serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { background: var(--base-1); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  html, body { overflow-x: clip; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .zh { font-family: var(--font-zh); font-weight: 400; letter-spacing: .04em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .hairline { border: 0; border-top: 1px solid var(--stroke); }
+
+  /* ---------- header ---------- */
+  header { padding: 26px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .logo img { width: 128px; height: auto; mix-blend-mode: multiply; }
+  nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  nav a { text-decoration: none; transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 48px; padding-bottom: 96px; }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 84px); margin: 22px 0 26px; }
+  .lede { font-size: 19px; max-width: 470px; color: #4a4a47; }
+  .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .2s, background .3s, color .3s; }
+  .btn svg { width: 15px; height: 15px; fill: currentColor; }
+  .btn.solid { background: var(--ink); color: var(--base-1); }
+  .btn.solid:hover { background: #9C1C20; transform: translateY(-2px); }
+  .btn.line { border: 1px solid var(--stroke); }
+  .btn.line:hover { border-color: var(--ink); }
+
+  .stack { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; justify-self: center; }
+  .stack img { position: absolute; width: 66%; animation: spin 40s linear infinite; filter: drop-shadow(0 18px 24px rgba(21,16,40,.25)); }
+  .stack .r1 { left: 17%; top: 17%; z-index: 3; animation-duration: 24s; }
+  .stack .r2 { left: 0; top: 0; z-index: 1; width: 58%; animation-duration: 36s; animation-direction: reverse; }
+  .stack .r3 { right: 0; bottom: 0; z-index: 2; width: 58%; animation-duration: 48s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; margin-bottom: 56px; }
+  .sec-head h2 { font-size: clamp(32px, 4.2vw, 52px); }
+  .sec-head p { color: #4a4a47; max-width: 560px; }
+  .sec-head .eyebrow { margin-bottom: 18px; }
+
+  /* the idea */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--stroke); }
+  .fact { padding: 28px 28px 0 0; }
+  .fact + .fact { padding-left: 28px; border-left: 1px solid var(--stroke); }
+  .fact h3 { font-size: 20px; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .fact p { color: #4a4a47; font-size: 15px; }
+
+  /* journey of notes */
+  .phases { display: grid; grid-template-columns: 1fr 3fr 2fr; gap: 4px; margin-bottom: 20px; }
+  .phase { padding-top: 14px; border-top: 6px solid var(--stroke); }
+  .phase:nth-child(1) { border-color: #EE8B22; }
+  .phase:nth-child(2) { border-color: #9C1C20; }
+  .phase:nth-child(3) { border-color: #2A3990; }
+  .phase .t { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .phase h3 { font-size: 22px; margin: 4px 0 6px; letter-spacing: -0.01em; }
+  .phase p { font-size: 14px; color: #4a4a47; }
+  .cadence-note { margin-top: 40px; padding: 22px 26px; border: 1px solid var(--stroke); border-radius: 18px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .chords { display: flex; gap: 10px; }
+  .chords span { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ink); font-weight: 700; }
+  .chords span:last-child { background: var(--ink); color: var(--base-1); }
+
+  /* listen */
+  #listen { background: #fff; border-top: 1px solid var(--stroke); border-bottom: 1px solid var(--stroke); }
+  .player { --pbg: var(--base-1); --pink: var(--ink); --pmuted: var(--muted); --pline: var(--stroke); --accent: #9C1C20;
+    position: relative; display: grid; grid-template-columns: minmax(220px, 400px) 1fr; gap: 56px; align-items: center;
+    background: var(--pbg); color: var(--pink); border: 1px solid var(--pline); border-radius: 28px; padding: 52px;
+    transition: background .5s, color .5s, border-color .5s; }
+  .player[data-series="2"] { --pbg: var(--base-2); --pink: var(--indigo-text); --pmuted: var(--indigo-grey); --pline: #342d52; }
+  .p-art { position: relative; aspect-ratio: 1; }
+  .p-art img { width: 100%; height: 100%; object-fit: contain; animation: spin 7s linear infinite; animation-play-state: paused; transition: opacity .25s; filter: drop-shadow(0 18px 22px rgba(0,0,0,.22)); }
+  .p-art img.swap { opacity: 0; }
+  .playing .p-art img { animation-play-state: running; }
+  .p-series { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--pmuted); }
+  .p-count { font-size: clamp(54px, 8vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; color: var(--accent); margin: 14px 0 8px; transition: color .5s; }
+  .p-title { font-size: clamp(26px, 3.2vw, 38px); }
+  .p-title .zh { font-size: .72em; margin-left: .35em; color: var(--pmuted); }
+  .p-meta { margin-top: 6px; color: var(--pmuted); }
+  .p-desc { margin-top: 14px; max-width: 460px; }
+  .journey { display: flex; gap: 4px; padding: 14px 0; margin-top: 16px; cursor: pointer; touch-action: none; }
+  .seg { position: relative; height: 6px; border-radius: 3px; background: var(--pline); overflow: hidden; }
+  .seg i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: background .5s; }
+  .seg:nth-child(1) { flex: 1; } .seg:nth-child(2) { flex: 3; } .seg:nth-child(3) { flex: 2; }
+  .j-labels { display: flex; gap: 4px; font-size: 12px; color: var(--pmuted); line-height: 1.35; }
+  .j-labels div:nth-child(1) { flex: 1; } .j-labels div:nth-child(2) { flex: 3; } .j-labels div:nth-child(3) { flex: 2; }
+  .j-labels b { display: block; color: var(--pink); font-weight: 700; }
+  .times { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; color: var(--pmuted); font-variant-numeric: tabular-nums; }
+  .ctrl { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+  .ib { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
+  .ib:hover { background: rgba(127,127,127,.16); }
+  .ib svg { width: 20px; height: 20px; fill: currentColor; }
+  .pp { width: 62px; height: 62px; background: var(--pink); color: var(--pbg); transition: transform .15s, background .4s; }
+  .pp:hover { background: var(--accent); color: #fff; }
+  .pp:active { transform: scale(.94); }
+  .pp svg { width: 24px; height: 24px; }
+  .pp .i-pause, .playing .pp .i-play { display: none; }
+  .playing .pp .i-pause { display: block; }
+  .status { min-height: 22px; margin-top: 12px; font-size: 14px; color: var(--pmuted); }
+  .p-close, .p-more { display: none; }
+
+  .picker { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .group h3 { font-size: 15px; letter-spacing: 0; margin-bottom: 14px; font-weight: 700; }
+  .group h3 .zh { color: var(--muted); margin-left: 6px; font-size: 1.05em; }
+  .recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .rec { text-align: center; padding: 14px 6px 12px; border: 1px solid transparent; border-radius: 16px; transition: border-color .2s, background .2s; }
+  .rec:hover { background: var(--base-1); }
+  .rec[aria-pressed="true"] { border-color: var(--ink); background: var(--base-1); }
+  .rec img { width: 100%; max-width: 110px; margin: 0 auto 8px; transition: transform .6s; }
+  .rec:hover img { transform: rotate(40deg); }
+  .rec b { display: block; font-size: 13px; line-height: 1.25; }
+  .rec small { color: var(--muted); font-size: 12px; }
+  .group.s2 { background: var(--base-2); color: var(--indigo-text); border-radius: 22px; padding: 22px; margin: -22px; }
+  .group.s2 .rec:hover, .group.s2 .rec[aria-pressed="true"] { background: #211a3c; }
+  .group.s2 .rec[aria-pressed="true"] { border-color: var(--indigo-text); }
+  .group.s2 .rec small, .group.s2 h3 .zh { color: var(--indigo-grey); }
+
+  /* packaging */
+  .pack { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .pack figure { margin: 0; }
+  .pack img { mix-blend-mode: multiply; width: 100%; }
+  .pack figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .pack .wide { grid-column: 1 / -1; }
+  .open-line { margin: 56px 0 8px; font-size: clamp(34px, 5vw, 60px); font-weight: 700; letter-spacing: -0.03em; color: #F05223; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+  .cols p { font-size: 15px; color: #4a4a47; }
+  .cols h3 { font-size: 17px; letter-spacing: -0.01em; margin-bottom: 6px; }
+
+  /* credits */
+  #credits { background: var(--base-2); color: var(--indigo-text); }
+  #credits .eyebrow, #credits dt { color: var(--indigo-grey); }
+  #credits .sec-head p { color: #b9b6c6; }
+  dl.credits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid #342d52; padding-top: 28px; }
+  dl.credits dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+  dl.credits dd { font-size: 17px; font-weight: 700; }
+  dl.credits dd small { display: block; font-weight: 400; font-size: 14px; color: #b9b6c6; }
+  dl.credits a { text-decoration: none; border-bottom: 1px solid #5a5280; }
+  footer { background: var(--base-2); color: var(--indigo-grey); font-size: 13px; padding: 0 0 36px; }
+  footer .wrap { border-top: 1px solid #342d52; padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  /* sticker pop-up */
+  dialog { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: min(460px, 100vw); margin: auto; overflow: visible; }
+  dialog::backdrop { background: rgba(21,16,40,.6); backdrop-filter: blur(6px); }
+  dialog[open] { animation: rise .35s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+  .player.in-dialog { grid-template-columns: 1fr; gap: 18px; padding: 56px 28px 28px; max-height: 94vh; overflow: auto; text-align: center; }
+  .in-dialog .p-art { width: 210px; margin: 0 auto; }
+  .in-dialog .p-desc { margin-left: auto; margin-right: auto; }
+  .in-dialog .p-count { font-size: 48px; margin: 6px 0 2px; }
+  .in-dialog .ctrl { justify-content: center; }
+  .in-dialog .j-labels { text-align: left; }
+  .in-dialog .p-close { display: grid; position: absolute; top: 14px; right: 14px; }
+  .in-dialog .p-more { display: inline-block; margin-top: 8px; font-size: 14px; border-bottom: 1px solid currentColor; justify-self: center; }
+
+  @media (max-width: 860px) {
+    section { padding: 64px 0; }
+    .hero, .sec-head, .player, .picker, .pack { grid-template-columns: 1fr; }
+    .hero { padding-top: 16px; padding-bottom: 48px; } .stack { max-width: 340px; }
+    .sec-head { gap: 16px; margin-bottom: 36px; }
+    .facts, .cols { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--stroke); }
+    .player { padding: 28px 22px; gap: 24px; }
+    .p-art { max-width: 280px; margin: 0 auto; }
+    .picker { gap: 44px; }
+    dl.credits { grid-template-columns: 1fr 1fr; }
+    nav { gap: 18px; }
+  }
+  @media (max-width: 520px) {
+    .phases { grid-template-columns: 1fr; } .phase { margin-bottom: 12px; }
+    dl.credits { grid-template-columns: 1fr; }
+    dialog { margin: auto 0 0; width: 100vw; }
+    .player.in-dialog { border-radius: 28px 28px 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .stack img, .p-art img { animation: none !important; }
+    dialog[open] { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="CADENCE"><img src="images/cadence-wordmark.png" alt="CADENCE" width="720" height="240"></a>
+    <nav aria-label="Main">
+      <a href="#idea">The project</a>
+      <a href="#listen">Listen</a>
+      <a href="#packaging">Packaging</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Graphic Design Final Year Project · 2026</p>
+      <h1>Let the scent resolve.</h1>
+      <p class="lede">CADENCE is a multisensory perfume brand with music and collectible packaging. Each bottle is a fragrance, a song and a hexagonal box.</p>
+      <div class="actions">
+        <a class="btn solid" href="#listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Listen to the songs</a>
+        <a class="btn line" href="#idea">About the project</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img class="r2" src="images/cover-04.webp" alt="">
+      <img class="r3" src="images/cover-05.webp" alt="">
+      <img class="r1" src="images/cover-01.webp" alt="">
+    </div>
+  </div>
+
+  <!-- THE IDEA -->
+  <section id="idea" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">The project</p><h2>A perfume you can smell, hear and keep.</h2></div>
+        <p>A cadence is the chord ending that closes a musical phrase. It is also a steady rhythm. The name holds both: a resolved ending and a steady beat. A fragrance unfolds the same way, through top, heart and base notes, so CADENCE gives every stage a musical counterpart.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><h3>Music is part of the object</h3><p>Seating the bottle in its carton releases a mechanical music-box movement. No app, scan or QR code: the song arrives the moment the box opens.</p></div>
+        <div class="fact"><h3>Scent and song share a structure</h3><p>Top, heart and base notes map to the opening, development and resolution of a song, and each instrument is chosen to suit its scent.</p></div>
+        <div class="fact"><h3>Made to be kept</h3><p>When the bottle is empty, the carton stays as a collectible music box. The three songs of a series can be heard alone, layered or in sequence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES AS MUSIC -->
+  <section id="phrase" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">How it works</p><h2>Every bottle is a phrase of music.</h2></div>
+        <p>Each song is instrumental, about two minutes long and played on one instrument. It follows its scent from the first spray to the last trace, and the progress bar in the player shows the same three stages.</p>
+      </div>
+      <div class="phases">
+        <div class="phase"><span class="t">Top notes · 0:00</span><h3>Prelude</h3><p>The opening.</p></div>
+        <div class="phase"><span class="t">Heart notes · 0:20</span><h3>Development</h3><p>The theme grows. The middle of the phrase.</p></div>
+        <div class="phase"><span class="t">Base notes · 1:20</span><h3>Resolution</h3><p>The closing. The phrase comes to rest.</p></div>
+      </div>
+      <div class="cadence-note">
+        <p>Every song closes on the same chord ending, so the scent and the music both finish with a sense of arrival.</p>
+        <div class="chords" aria-label="Chord ending: G, C, D, G"><span>G</span><span>C</span><span>D</span><span>G</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section id="listen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Listen</p><h2>Six fragrances, six songs.</h2></div>
+        <p>Choose a record to listen. Two series, three bottles each, one instrument per bottle. If you tapped a CADENCE sticker, your song opens automatically.</p>
+      </div>
+
+      <div id="playerSlot">
+        <div class="player" id="player" data-series="1">
+          <button class="ib p-close" id="pClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button>
+          <div class="p-art"><img id="pCover" src="images/cover-04.webp" alt="Vinyl record for the current song"></div>
+          <div class="p-body">
+            <p class="p-series" id="pSeries"></p>
+            <p class="p-count" id="pCount" aria-hidden="true"></p>
+            <h3 class="p-title" id="pTitle"></h3>
+            <p class="p-meta" id="pMeta"></p>
+            <p class="p-desc" id="pDesc"></p>
+            <div class="journey" id="journey" role="slider" tabindex="0" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="seg"><i></i></div><div class="seg"><i></i></div><div class="seg"><i></i></div>
+            </div>
+            <div class="j-labels" aria-hidden="true">
+              <div><b>Top</b>Prelude</div><div><b>Heart</b>Development</div><div><b>Base</b>Resolution</div>
+            </div>
+            <div class="times"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
+            <div class="ctrl">
+              <button class="ib" id="pPrev" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+              <button class="ib pp" id="pPlay" aria-label="Play">
+                <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+              </button>
+              <button class="ib" id="pNext" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+            </div>
+            <p class="status" id="pStatus" role="status"></p>
+            <button class="p-more" id="pMore">Explore the project</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="picker" id="picker"></div>
+    </div>
+  </section>
+
+  <!-- PACKAGING -->
+  <section id="packaging">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Packaging</p><h2>A hexagonal box that plays the song.</h2></div>
+        <p>Every box follows one system. Only the series name and mood, the base and accent colour, the fragrance name with its Chinese name, the instrument and the song change from one bottle to the next. Shown here: Amber Finale, Sunlit Allegro.</p>
+      </div>
+      <div class="pack">
+        <figure><img src="images/box-lid.jpg" alt="Lid of the CADENCE box, flat layout" loading="lazy"><figcaption>Lid. The wordmark sits on the lid, with “Open to listen.” on the flaps.</figcaption></figure>
+        <figure><img src="images/box-record.jpg" alt="Body panel one with the vinyl record graphic" loading="lazy"><figcaption>Body panel 1. A vinyl record, with the fragrance name above and the instrument below.</figcaption></figure>
+        <figure class="wide"><img src="images/box-journey.jpg" alt="Journey panel with liquid grain gradient, 03/03 and 1:52" loading="lazy"><figcaption>Journey panel. Liquid grain in the accent colour, the song number, the song length and the scent family.</figcaption></figure>
+      </div>
+      <p class="open-line">Open to listen.</p>
+      <p style="max-width:560px;color:#4a4a47">Opening the box starts the song. Closing it stops the song.</p>
+      <div class="cols">
+        <div><h3>Series 01 · Sunlit Allegro <span class="zh">晴昼行歌</span></h3><p>Day, a refreshing summer. The boxes sit on an off-white base.</p></div>
+        <div><h3>Series 02 · Dusk Adagio <span class="zh">暮色低吟</span></h3><p>Evening. The boxes sit on a deep indigo base.</p></div>
+        <div><h3>Open to showcase</h3><p>One working music-box prototype proves the concept. The rest of the collection is shown through digital renders.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Credits</p><h2>Made for the showcase on 11 December 2026.</h2></div>
+        <p>CADENCE is a Graphic Design Final Year Project at TARUMT.</p>
+      </div>
+      <dl class="credits">
+        <div><dt>Designer</dt><dd>Yee Xin Heng<small>Graphic Design, TARUMT</small></dd></div>
+        <div><dt>Supervisor</dt><dd>Ms Dearna Kee June Chen</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:xinhengyee@gmail.com">xinhengyee@gmail.com</a><small><a href="https://linkedin.com/in/xinhengyee">linkedin.com/in/xinhengyee</a></small></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>CADENCE © 2026. Student project, not for sale.</span><span>Let the scent resolve.</span></div>
+</footer>
+
+<dialog id="sheet" aria-label="CADENCE song player"></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" integrity="sha512-xi/RZRIF/S0hJ+yJJYuZ5yk6/8pCiRlEXZzoguSMl+vk2i3m6UjUO/WcZ11blRL/O+rnj94JRGwt/CHbc9+6EA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* ==============================================================
+   SONGS. Audio files live in /audio and are named after the slug.
+   Sticker link for each song:  https://YOUR-SITE/?song=<slug>
+   ============================================================== */
+const SERIES = {
+  1: { name: "Sunlit Allegro", zh: "晴昼行歌" },
+  2: { name: "Dusk Adagio",    zh: "暮色低吟" }
+};
+const SONGS = [
+  { slug: "zest-prelude",     series: 1, no: 1, en: "Zest Prelude",     zh: "晨柑初弦", inst: "Acoustic guitar",         dur: 116, desc: "Bright, plucked, short bouncy notes.",                                          cover: "images/cover-04.webp", accent: "#9C1C20" },
+  { slug: "tide-interlude",   series: 1, no: 2, en: "Tide Interlude",   zh: "听潮半阙", inst: "Soft piano",              dur: 121, desc: "Smooth notes rolling up and down like waves, with high droplet notes.",         cover: "images/cover-05.webp", accent: "#2A3990" },
+  { slug: "amber-finale",     series: 1, no: 3, en: "Amber Finale",     zh: "琥珀余音", inst: "Marimba with soft drums", dur: 112, desc: "Warm, gentle groove with round wooden tones.",                                  cover: "images/cover-06.webp", accent: "#F05223" },
+  { slug: "lotus-overture",   series: 2, no: 1, en: "Lotus Overture",   zh: "莲影起调", inst: "Violin",                  dur: 114, desc: "Plucked at first, then smooth and singing; juicy but a little bittersweet.",    cover: "images/cover-01.webp", accent: "#D7BAD9" },
+  { slug: "jasmine-serenade", series: 2, no: 2, en: "Jasmine Serenade", zh: "素馨夜曲", inst: "Vibraphone",              dur: 112, desc: "Clear, bell-like notes falling like soft rain.",                                cover: "images/cover-02.webp", accent: "#D2D2D1" },
+  { slug: "oud-coda",         series: 2, no: 3, en: "Oud Coda",         zh: "沉香终阙", inst: "Cello",                   dur: 121, desc: "Low, dark, long notes that turn warmer at the end.",                            cover: "images/cover-03.webp", accent: "#D2996A" }
+];
+const bySlug = Object.fromEntries(SONGS.map(s => [s.slug, s]));
+
+const $ = id => document.getElementById(id);
+const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+const player = $("player"), slot = $("playerSlot"), sheet = $("sheet");
+const segs = [...document.querySelectorAll(".seg i")];
+const PHASES = [[0, 1/6], [1/6, 4/6], [4/6, 1]];   // top 0:20 · heart 1:00 · base 0:40 of 2:00
+
+let song = null, howl = null, raf = 0, duration = 0;
+
+/* ---------- picker ---------- */
+const picker = $("picker");
+[1, 2].forEach(n => {
+  const g = document.createElement("div");
+  g.className = "group s" + n;
+  g.innerHTML = `<h3>Series 0${n} · ${SERIES[n].name} <span class="zh">${SERIES[n].zh}</span></h3><div class="recs"></div>`;
+  SONGS.filter(s => s.series === n).forEach(s => {
+    const b = document.createElement("button");
+    b.className = "rec"; b.dataset.slug = s.slug; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<img src="${s.cover}" alt="" loading="lazy"><b>${s.en}</b><small>${s.inst}</small>`;
+    b.onclick = () => choose(s.slug, true);
+    g.querySelector(".recs").appendChild(b);
+  });
+  picker.appendChild(g);
+});
+
+/* ---------- choose / render a song ---------- */
+function choose(slug, autoplay) {
+  const s = bySlug[slug]; if (!s) return;
+  if (howl) { howl.unload(); howl = null; cancelAnimationFrame(raf); }
+  song = s; duration = s.dur;
+  player.dataset.series = s.series;
+  player.style.setProperty("--accent", s.accent);
+  $("pSeries").textContent = `Series 0${s.series} · ${SERIES[s.series].name} ${SERIES[s.series].zh}`;
+  $("pCount").textContent = `0${s.no}/03`;
+  $("pTitle").innerHTML = `${s.en} <span class="zh">${s.zh}</span>`;
+  $("pMeta").textContent = `${s.inst} · ${fmt(s.dur)}`;
+  $("pDesc").textContent = s.desc;
+  $("pDur").textContent = fmt(s.dur);
+  status(sheet.open ? "Tap play to listen." : "");
+  const img = $("pCover"); img.classList.add("swap");
+  setTimeout(() => { img.src = s.cover; img.classList.remove("swap"); }, 180);
+  document.querySelectorAll(".rec").forEach(b => b.setAttribute("aria-pressed", b.dataset.slug === s.slug));
+  setPlaying(false); progress(0);
+
+  howl = new Howl({
+    src: [`audio/${s.slug}.mp3`], html5: true, preload: true,
+    onload:  () => { duration = howl.duration() || s.dur; $("pDur").textContent = fmt(duration); },
+    onplay:  () => { setPlaying(true); status(""); loop(); },
+    onpause: () => setPlaying(false),
+    onstop:  () => setPlaying(false),
+    onend:   () => { setPlaying(false); progress(0); },
+    onloaderror: (_, e) => { console.error("Could not load audio/" + s.slug + ".mp3", e); status("This song is not available yet."); },
+    onplayerror: (_, e) => { console.error(e); status("Tap play to start the song."); }
+  });
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: `${s.en} ${s.zh}`, artist: "CADENCE", album: SERIES[s.series].name, artwork: [{ src: s.cover, sizes: "860x860", type: "image/webp" }] });
+  }
+  if (autoplay) howl.play();
+}
+
+function status(t) { $("pStatus").textContent = t; }
+function setPlaying(b) { player.classList.toggle("playing", b); $("pPlay").setAttribute("aria-label", b ? "Pause" : "Play"); }
+function progress(r) {
+  r = Math.max(0, Math.min(1, r));
+  PHASES.forEach(([a, b], i) => { segs[i].style.transform = `scaleX(${Math.max(0, Math.min(1, (r - a) / (b - a)))})`; });
+  const t = r * duration;
+  $("pCur").textContent = fmt(t);
+  const j = $("journey"); j.setAttribute("aria-valuenow", Math.round(r * 100)); j.setAttribute("aria-valuetext", `${fmt(t)} of ${fmt(duration)}`);
+}
+function loop() {
+  if (!howl || !howl.playing()) return;
+  const t = howl.seek(); if (typeof t === "number") progress(t / duration);
+  raf = requestAnimationFrame(loop);
+}
+
+/* ---------- controls ---------- */
+const toggle = () => { if (!howl) return; howl.playing() ? howl.pause() : howl.play(); };
+$("pPlay").onclick = toggle;
+function step(d) {
+  const mates = SONGS.filter(s => s.series === song.series);
+  const next = mates[(mates.indexOf(song) + d + mates.length) % mates.length];
+  choose(next.slug, howl && howl.playing());
+}
+$("pPrev").onclick = () => (howl && howl.seek() > 3 ? (howl.seek(0), progress(0)) : step(-1));
+$("pNext").onclick = () => step(1);
+
+const bar = $("journey");
+function seekTo(clientX) {
+  if (!howl || howl.state() !== "loaded") return;
+  const r = bar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+  howl.seek(ratio * duration); progress(ratio);
+}
+let dragging = false;
+bar.addEventListener("pointerdown", e => { dragging = true; bar.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+bar.addEventListener("pointermove", e => { if (dragging) seekTo(e.clientX); });
+bar.addEventListener("pointerup",   () => { dragging = false; });
+bar.addEventListener("keydown", e => {
+  if (!howl || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  e.preventDefault();
+  const t = Math.max(0, Math.min(duration, howl.seek() + (e.key === "ArrowRight" ? 5 : -5)));
+  howl.seek(t); progress(t / duration);
+});
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !/^(BUTTON|INPUT|A|TEXTAREA)$/.test(e.target.tagName) && e.target.id !== "journey") { e.preventDefault(); toggle(); }
+});
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+  navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+}
+
+/* ---------- sticker pop-up: the same player, moved into a dialog ---------- */
+function openSheet() {
+  player.classList.add("in-dialog"); sheet.appendChild(player);
+  if (!sheet.open) sheet.showModal();
+  $("pPlay").focus({ preventScroll: true });
+}
+function closeSheet() { if (sheet.open) sheet.close(); teardown(); }
+sheet.addEventListener("close", teardown);   // also fires when Esc is pressed
+function teardown() {
+  if (!player.classList.contains("in-dialog")) return;   // safe to call twice
+  if (howl) howl.stop();
+  progress(0);
+  player.classList.remove("in-dialog"); slot.appendChild(player);
+  status("");
+  history.replaceState(null, "", location.pathname + location.hash.replace(/^#song=.*/, ""));
+}
+sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+$("pClose").onclick = closeSheet;
+$("pMore").onclick = () => { closeSheet(); $("listen").scrollIntoView(); };
+
+/* ---------- start ---------- */
+const params = new URLSearchParams(location.search);
+const wanted = (params.get("song") || (location.hash.match(/^#song=(.+)$/) || [])[1] || "").toLowerCase();
+choose("zest-prelude", false);
+if (bySlug[wanted]) { choose(wanted, false); openSheet(); status("Tap play to listen."); }
+</script>
+</body>
+</html>
